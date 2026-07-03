@@ -1,0 +1,60 @@
+{
+  "product_name": "AI Chatbot Playbook",
+  "version": "1.0",
+  "date": "2026-07-02",
+  "type": "Guide + Prompt Pack",
+  "format": "Markdown guide with 15 battle-tested prompts across 5 modules",
+  "description": "A comprehensive 5-module guide with 15 battle-tested prompts for building and deploying custom AI chatbots for client businesses. Covers strategy, knowledge base architecture, conversation design, deployment, and optimization.",
+  "frameworks": [
+    "C.L.E.A.R. Discovery (Context, Lead, Engage, Assist, Retain)",
+    "P.I.L.L.A.R. Knowledge Base (Prepare, Ingest, Label, Link, Audit, Refine)",
+    "P.E.R.S.O.N.A. Conversation Design (Purpose, Empathy, Role, Style, Output, Nuance, Actions)",
+    "D.E.P.L.O.Y. Integration (Design, Environment, Platform, Launch, Observe, Yield)",
+    "O.P.T.I.M.I.Z.E. Analytics (Observe, Pattern, Test, Iterate, Measure, Improve, Zero-in, Expand)"
+  ],
+  "modules": [
+    "Module 1: Chatbot Strategy & Discovery — 3 prompts (C.L.E.A.R. framework)",
+    "Module 2: Knowledge Base Architecture — 3 prompts (P.I.L.L.A.R. framework)",
+    "Module 3: Conversation Design & Prompt Engineering — 3 prompts (P.E.R.S.O.N.A. framework)",
+    "Module 4: Deployment & Integration — 3 prompts (D.E.P.L.O.Y. framework)",
+    "Module 5: Analytics, Optimization & Client Operations — 3 prompts (O.P.T.I.M.I.Z.E. framework)"
+  ],
+  "features": [
+    "15 battle-tested prompts across 5 framework-backed modules",
+    "ICP & use case identification methodology",
+    "Conversation flow design with decision trees",
+    "Knowledge base chunking & embedding strategy",
+    "System prompt engineering with personality tuning",
+    "Guardrail & safety prompt design",
+    "Platform selection guide (7 options evaluated)",
+    "API integration blueprint with CRM, calendar, knowledge base",
+    "Website embed code generator",
+    "Analytics dashboard with 6 KPIs and benchmarks",
+    "A/B testing framework for chatbot optimization",
+    "Client handoff & maintenance SOP with checklists"
+  ],
+  "price_standalone": "$17",
+  "price_bundle": "$37 (AI Revenue Toolkit bundle — 63% off $99)",
+  "file": "2026-07-02_ai-chatbot-playbook.md",
+  "complementary_products": [
+    "Cold Email Swipe File PRO ($19)",
+    "Agency Proposal Builder ($17)",
+    "AI Prompt Bundle ($17)",
+    "AI Client Acquisition System ($17)"
+  ],
+  "target_audience": [
+    "AI automation agencies building chatbots for clients",
+    "Freelance chatbot developers and consultants",
+    "Digital agencies adding chatbot services",
+    "SaaS companies wanting to productize chatbot expertise"
+  ],
+  "monetization_paths": [
+    "Gumroad download at $17 standalone",
+    "AI Revenue Toolkit bundle inclusion at $37",
+    "Free excerpt (Module 1) as lead magnet for email capture",
+    "Wholesale to agencies at $7/unit (50+ qty)",
+    "Add-on service: chatbot strategy session ($500-$2K)"
+  ],
+  "landing_page_url": "https://tennie321.github.io/ai-chatbot-playbook/",
+  "repo_url": "https://github.com/Tennie321/ai-chatbot-playbook"
+}

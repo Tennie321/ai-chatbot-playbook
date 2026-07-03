@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Chatbot Playbook — Build Better Bots for Client Businesses</title>
+<meta name="description" content="5-module guide with 15 battle-tested prompts for building, deploying, and optimizing custom AI chatbots. Strategy to deployment — proven frameworks included.">
+<style>
+  :root {
+    --bg: #0a0a12;
+    --surface: #12121e;
+    --border: #1e1e30;
+    --primary: #6366f1;
+    --primary-glow: rgba(99,102,241,0.3);
+    --accent: #22d3ee;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --radius: 12px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  .gradient-bg {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 10%, rgba(99,102,241,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 80% 90%, rgba(34,211,238,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 60% at 50% 50%, rgba(99,102,241,0.03) 0%, transparent 60%);
+    z-index: -1;
+    animation: gradientShift 15s ease infinite;
+  }
+  @keyframes gradientShift {
+    0%, 100% { background-position: 0% 0%, 100% 100%; }
+    33% { background-position: 30% 20%, 70% 80%; }
+    66% { background-position: 10% 80%, 90% 20%; }
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  
+  .hero {
+    padding: 100px 0 80px;
+    text-align: center;
+    position: relative;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(99,102,241,0.15);
+    border: 1px solid rgba(99,102,241,0.3);
+    color: var(--primary);
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #6366f1, #22d3ee, #6366f1);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 6s ease infinite;
+  }
+  @keyframes shimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  .hero p {
+    font-size: 1.2rem;
+    color: var(--muted);
+    max-width: 680px;
+    margin: 0 auto 36px;
+  }
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #6366f1, #818cf8);
+    color: #fff;
+    border: none;
+    padding: 16px 36px;
+    border-radius: var(--radius);
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px var(--primary-glow);
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 16px 36px;
+    border-radius: var(--radius);
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-secondary:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  /* Stats bar */
+  .stats-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 40px;
+    margin: -40px auto 60px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 24px;
+    text-align: center;
+    max-width: 900px;
+  }
+  .stat-item h3 {
+    font-size: 2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #6366f1, #22d3ee);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .stat-item p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 4px;
+  }
+
+  /* Section common */
+  section { padding: 80px 0; }
+  .section-label {
+    color: var(--primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 800;
+    margin-bottom: 16px;
+  }
+  .section-desc {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 600px;
+    margin-bottom: 48px;
+  }
+
+  /* Modules grid */
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+  }
+  .module-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .module-card:hover {
+    border-color: var(--primary);
+    box-shadow: 0 4px 20px rgba(99,102,241,0.1);
+    transform: translateY(-2px);
+  }
+  .module-number {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .module-card h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .module-card p {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin-bottom: 12px;
+  }
+  .module-prompt-count {
+    display: inline-block;
+    background: rgba(99,102,241,0.1);
+    color: var(--primary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+  .module-framework {
+    display: inline-block;
+    background: rgba(34,211,238,0.1);
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin-left: 6px;
+  }
+
+  /* Frameworks */
+  .framework-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .framework-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    text-align: center;
+  }
+  .framework-card h4 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .framework-card .acronym {
+    font-size: 1.6rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #6366f1, #22d3ee);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 4px;
+  }
+  .framework-card p {
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  /* Pricing */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .pricing-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px 28px;
+    text-align: center;
+    position: relative;
+    transition: all 0.3s;
+  }
+  .pricing-card.featured {
+    border-color: var(--primary);
+    box-shadow: 0 0 30px var(--primary-glow);
+  }
+  .pricing-card.featured::before {
+    content: "BEST VALUE";
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #6366f1, #818cf8);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 4px 16px;
+    border-radius: 100px;
+    letter-spacing: 1px;
+  }
+  .pricing-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .pricing-card .subtitle {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-bottom: 16px;
+  }
+  .pricing-card .price {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .pricing-card .price span {
+    font-size: 1rem;
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .pricing-card .savings {
+    font-size: 0.85rem;
+    color: var(--success);
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+  .pricing-card ul {
+    list-style: none;
+    margin-bottom: 24px;
+    text-align: left;
+  }
+  .pricing-card ul li {
+    padding: 6px 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .pricing-card ul li::before {
+    content: "✓ ";
+    color: var(--success);
+    font-weight: 700;
+  }
+
+  /* FAQ */
+  .faq-list {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .faq-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .faq-question {
+    padding: 18px 24px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+  }
+  .faq-question::after {
+    content: "+";
+    font-size: 1.3rem;
+    color: var(--muted);
+    transition: transform 0.3s;
+  }
+  .faq-item.active .faq-question::after {
+    content: "−";
+  }
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    padding: 0 24px;
+  }
+  .faq-item.active .faq-answer {
+    max-height: 300px;
+    padding: 0 24px 18px;
+  }
+  .faq-answer p {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  /* Email capture */
+  .email-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 60px 40px;
+    text-align: center;
+    margin-top: 40px;
+  }
+  .email-section h2 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .email-section p {
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+  .email-form {
+    display: flex;
+    gap: 12px;
+    max-width: 480px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .email-form input {
+    flex: 1;
+    min-width: 240px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 14px 18px;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .email-form input:focus {
+    border-color: var(--primary);
+  }
+  .email-form button {
+    background: linear-gradient(135deg, #6366f1, #818cf8);
+    color: #fff;
+    border: none;
+    padding: 14px 28px;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    white-space: nowrap;
+  }
+  .email-form button:hover {
+    box-shadow: 0 4px 15px var(--primary-glow);
+    transform: translateY(-1px);
+  }
+
+  /* Footer */
+  footer {
+    padding: 40px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border);
+  }
+  footer a {
+    color: var(--primary);
+    text-decoration: none;
+  }
+
+  @media (max-width: 640px) {
+    .hero { padding: 60px 0 40px; }
+    section { padding: 40px 0; }
+    .stats-bar { padding: 24px; }
+    .email-section { padding: 32px 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="gradient-bg"></div>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <span class="hero-badge">🦾 5 Modules · 15 Prompts · 5 Frameworks</span>
+      <h1>AI Chatbot Playbook</h1>
+      <p>Build custom AI chatbots for client businesses — from strategy to deployment. Framework-backed prompts that produce production-ready chatbots.</p>
+      <div class="hero-cta">
+        <a href="#pricing" class="btn-primary">Get the Playbook — $17 →</a>
+        <a href="#modules" class="btn-secondary">Explore Modules ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="container">
+    <div class="stats-bar">
+      <div class="stat-item">
+        <h3>15</h3>
+        <p>Battle-Tested Prompts</p>
+      </div>
+      <div class="stat-item">
+        <h3>5</h3>
+        <p>Framework-Backed Modules</p>
+      </div>
+      <div class="stat-item">
+        <h3>6+</h3>
+        <p>Client Integrations Covered</p>
+      </div>
+      <div class="stat-item">
+        <h3>$17</h3>
+        <p>Standalone · $37 Bundle</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Frameworks -->
+  <section>
+    <div class="container">
+      <span class="section-label">Proven Frameworks</span>
+      <h2 class="section-title">5 Acronym Frameworks. Zero Guesswork.</h2>
+      <p class="section-desc">Every module builds on a mnemonic framework so you never miss a step. Print them, internalize them, train your team on them.</p>
+      <div class="framework-grid">
+        <div class="framework-card">
+          <div class="acronym">C.L.E.A.R.</div>
+          <h4>Discovery</h4>
+          <p>Context · Lead · Engage · Assist · Retain</p>
+        </div>
+        <div class="framework-card">
+          <div class="acronym">P.I.L.L.A.R.</div>
+          <h4>Knowledge Base</h4>
+          <p>Prepare · Ingest · Label · Link · Audit · Refine</p>
+        </div>
+        <div class="framework-card">
+          <div class="acronym">P.E.R.S.O.N.A.</div>
+          <h4>Conversation Design</h4>
+          <p>Purpose · Empathy · Role · Style · Output · Nuance · Actions</p>
+        </div>
+        <div class="framework-card">
+          <div class="acronym">D.E.P.L.O.Y.</div>
+          <h4>Integration</h4>
+          <p>Design · Environment · Platform · Launch · Observe · Yield</p>
+        </div>
+        <div class="framework-card">
+          <div class="acronym">O.P.T.I.M.I.Z.E.</div>
+          <h4>Analytics</h4>
+          <p>Observe · Pattern · Test · Iterate · Measure · Improve · Zero-in · Expand</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modules -->
+  <section id="modules">
+    <div class="container">
+      <span class="section-label">Module Breakdown</span>
+      <h2 class="section-title">Everything You Need to Ship Client Chatbots</h2>
+      <p class="section-desc">From discovery to ongoing optimization — each module includes 3 production-ready prompts plus a framework for repeatability.</p>
+      <div class="modules-grid">
+        <div class="module-card">
+          <div class="module-number">Module 1</div>
+          <h3>Chatbot Strategy & Discovery</h3>
+          <p>C.L.E.A.R. framework for ICP identification, conversation flow design, and ROI calculation. Know exactly what to build before you build it.</p>
+          <span class="module-prompt-count">3 prompts</span>
+          <span class="module-framework">C.L.E.A.R.</span>
+        </div>
+        <div class="module-card">
+          <div class="module-number">Module 2</div>
+          <h3>Knowledge Base Architecture</h3>
+          <p>P.I.L.L.A.R. framework for content audit, FAQ engineering, and chunking strategies. Build a knowledge base your chatbot actually understands.</p>
+          <span class="module-prompt-count">3 prompts</span>
+          <span class="module-framework">P.I.L.L.A.R.</span>
+        </div>
+        <div class="module-card">
+          <div class="module-number">Module 3</div>
+          <h3>Conversation Design & Prompt Engineering</h3>
+          <p>P.E.R.S.O.N.A. framework for system prompts, guardrails, and personality tuning. Craft chatbot personalities that convert.</p>
+          <span class="module-prompt-count">3 prompts</span>
+          <span class="module-framework">P.E.R.S.O.N.A.</span>
+        </div>
+        <div class="module-card">
+          <div class="module-number">Module 4</div>
+          <h3>Deployment & Integration</h3>
+          <p>D.E.P.L.O.Y. framework for platform selection, API blueprints, and embed code. Deploy to websites, Slack, WhatsApp, and more.</p>
+          <span class="module-prompt-count">3 prompts</span>
+          <span class="module-framework">D.E.P.L.O.Y.</span>
+        </div>
+        <div class="module-card">
+          <div class="module-number">Module 5</div>
+          <h3>Analytics, Optimization & Client Operations</h3>
+          <p>O.P.T.I.M.I.Z.E. framework for dashboards, A/B testing, and client handoff SOPs. Prove ROI to clients and retain them long-term.</p>
+          <span class="module-prompt-count">3 prompts</span>
+          <span class="module-framework">O.P.T.I.M.I.Z.E.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What's Inside -->
+  <section>
+    <div class="container">
+      <span class="section-label">What's Included</span>
+      <h2 class="section-title">15 Prompts That De-risk Every Client Engagement</h2>
+      <p class="section-desc">Every prompt is framework-backed, parameterized, and designed to produce concrete deliverables you can hand to a client or feed into an AI tool immediately.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;">
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;">
+          <strong>🎯 ICP & Use Case Identifier</strong>
+          <p style="color:var(--muted);font-size:0.88rem;margin-top:4px;">5-question diagnostic → ranked use cases by ROI</p>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;">
+          <strong>🔄 Conversation Flow Designer</strong>
+          <p style="color:var(--muted);font-size:0.88rem;margin-top:4px;">Decision trees, fallbacks, escalation triggers</p>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;">
+          <strong>💰 ROI Calculator Script</strong>
+          <p style="color:var(--muted);font-size:0.88rem;margin-top:4px;">Ticket deflection, agent time savings, break-even</p>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;">
+          <strong>📚 Knowledge Base Alchemist</strong>
+          <p style="color:var(--muted);font-size:0.88rem;margin-top:4px;">Content audit → extraction → formatting pipeline</p>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;">
+          <strong>🛡️ Guardrail & Safety Prompt</strong>
+          <p style="color:var(--muted);font-size:0.88rem;margin-top:4px;">5 guardrails + 25 test inputs + correct responses</p>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;">
+          <strong>🎭 Personality Tuning Matrix</strong>
+          <p style="color:var(--muted);font-size:0.88rem;margin-top:4px;">5 sliders (Formality to Humor) with example responses</p>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;">
+          <strong>🧩 Platform Selection Guide</strong>
+          <p style="color:var(--muted);font-size:0.88rem;margin-top:4px;">7 platforms evaluated by budget, skill, channels</p>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;">
+          <strong>🔌 API Integration Blueprint</strong>
+          <p style="color:var(--muted);font-size:0.88rem;margin-top:4px;">CRM + Calendar + KB — endpoints, auth, error handling</p>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;">
+          <strong>🌐 Website Embed Code Generator</strong>
+          <p style="color:var(--muted);font-size:0.88rem;margin-top:4px;">Production widget code for WordPress, Webflow, etc.</p>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;">
+          <strong>📊 Analytics Dashboard Builder</strong>
+          <p style="color:var(--muted);font-size:0.88rem;margin-top:4px;">6 KPIs, benchmarks, alert thresholds, weekly report</p>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;">
+          <strong>🧪 A/B Testing Framework</strong>
+          <p style="color:var(--muted);font-size:0.88rem;margin-top:4px;">5 test dimensions, hypotheses, sample sizes</p>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;">
+          <strong>📋 Client Handoff SOP</strong>
+          <p style="color:var(--muted);font-size:0.88rem;margin-top:4px;">Phase 1-3 checklists, training agenda, maintenance</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing">
+    <div class="container">
+      <span class="section-label">Pricing</span>
+      <h2 class="section-title" style="text-align:center;">Choose Your Path</h2>
+      <p class="section-desc" style="text-align:center;margin:0 auto 48px;">Start standalone and upgrade anytime, or grab the bundle and save 63%.</p>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <h3>Chatbot Playbook</h3>
+          <p class="subtitle">Standalone</p>
+          <div class="price">$17 <span>one-time</span></div>
+          <p class="savings">Get started today</p>
+          <ul>
+            <li>Complete 5-module guide</li>
+            <li>15 battle-tested prompts</li>
+            <li>5 acronym frameworks</li>
+            <li>Client handoff SOPs</li>
+            <li>PDF + Markdown format</li>
+            <li>Lifetime updates</li>
+          </ul>
+          <a href="#" class="btn-primary" style="width:100%;text-align:center;">Buy Now — $17</a>
+          <p style="color:var(--muted);font-size:0.78rem;margin-top:10px;">via Gumroad (coming soon)</p>
+        </div>
+        <div class="pricing-card featured">
+          <h3>AI Revenue Toolkit</h3>
+          <p class="subtitle">Complete Bundle</p>
+          <div class="price">$37 <span>one-time</span></div>
+          <p class="savings">Save 63% — normally $99</p>
+          <ul>
+            <li>AI Chatbot Playbook ($17)</li>
+            <li>Cold Email Swipe File PRO ($19)</li>
+            <li>Agency Proposal Builder ($17)</li>
+            <li>AI Automation ROI Calculator ($15)</li>
+            <li>AI Prompt Bundle — 200+ prompts ($17)</li>
+            <li>Client Discovery Prompt Pack ($14)</li>
+            <li><strong>Total value: $99 → $37</strong></li>
+          </ul>
+          <a href="https://tennie321.github.io/ai-revenue-toolkit/" class="btn-primary" style="width:100%;text-align:center;">Get the Bundle — $37</a>
+          <p style="color:var(--muted);font-size:0.78rem;margin-top:10px;">Best value for agencies</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="container">
+      <span class="section-label">FAQ</span>
+      <h2 class="section-title">Common Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-question">Who is this playbook for?</div>
+          <div class="faq-answer"><p>AI automation agencies, freelance chatbot developers, digital agencies adding chatbot services, and SaaS founders who want to productize chatbot expertise. If your clients ask about "AI chatbots" and you need a repeatable process, this is for you.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">What format does the playbook come in?</div>
+          <div class="faq-answer"><p>Markdown (.md) — readable in any text editor, GitHub, or note-taking app. Each prompt is fully parameterized: copy-paste, fill in the brackets, and run it through ChatGPT/Claude/any LLM.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Do I need technical skills to use these prompts?</div>
+          <div class="faq-answer"><p>Not for Modules 1-3 (strategy, knowledge base, conversation design). Modules 4-5 touch on API integrations and analytics, but the prompts guide you through every step with templates and examples.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Can I resell this to my clients?</div>
+          <div class="faq-answer"><p>Yes! With the wholesale tier (50+ units at $7/seat), you can license the playbook under your own brand. The prompts become part of your agency's methodology. Contact us for bulk licensing.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Is this compatible with all AI models?</div>
+          <div class="faq-answer"><p>Yes. The prompts are model-agnostic — they work with ChatGPT, Claude, Gemini, Llama, or any instruction-tuned LLM. Module 4 includes platform-specific guidance for custom deployments.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">What if I already have other products from the AI Revenue Toolkit?</div>
+          <div class="faq-answer"><p>The Chatbot Playbook complements the existing suite perfectly. Use it alongside the Agency Proposal Builder to pitch chatbot engagements, and pair it with the Cold Email Swipe File PRO for integrated outreach + chatbot funnels.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Email Capture -->
+  <section>
+    <div class="container">
+      <div class="email-section">
+        <h2>Get Module 1 Free</h2>
+        <p>Download the C.L.E.A.R. Discovery framework + 3 prompts free. No spam, unsubscribe anytime.</p>
+        <form class="email-form" onsubmit="event.preventDefault(); alert('Coming soon! For now, grab the full playbook above.');">
+          <input type="email" placeholder="your@email.com" required>
+          <button type="submit">Send Free Module →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>Part of the <a href="https://tennie321.github.io/ai-revenue-toolkit/">AI Revenue Toolkit</a> — $37 for 6 digital products ($99 value)</p>
+    <p style="margin-top:6px;">© 2026 AI Revenue Toolkit. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.faq-question').forEach(q => {
+  q.addEventListener('click', () => {
+    q.parentElement.classList.toggle('active');
+  });
+});
+</script>
+</body>
+</html>
